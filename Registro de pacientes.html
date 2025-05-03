@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema Clínico | Registro de Pacientes</title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="../../plugins/fontawesome-free/css/all.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="../../dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition sidebar-mini">
+<div class="wrapper">
+  <!-- Navbar y Sidebar (mantener igual) -->
+  <!-- ... -->
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Registro de Pacientes</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+              <li class="breadcrumb-item active">Pacientes</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <!-- left column -->
+          <div class="col-md-12">
+            <!-- general form elements -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h3 class="card-title">Información del Paciente</h3>
+              </div>
+              <!-- /.card-header -->
+              <!-- form start -->
+              <form id="formPaciente">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <h4>Datos Personales</h4>
+                      
+                      <div class="form-group">
+                        <label for="cui">CUI</label>
+                        <input type="text" class="form-control" id="cui" placeholder="Ingrese CUI" required>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="primerNombre">Primer Nombre</label>
+                        <input type="text" class="form-control" id="primerNombre" placeholder="Primer nombre" required>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="segundoNombre">Segundo Nombre</label>
+                        <input type="text" class="form-control" id="segundoNombre" placeholder="Segundo nombre">
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="primerApellido">Primer Apellido</label>
+                        <input type="text" class="form-control" id="primerApellido" placeholder="Primer apellido" required>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="segundoApellido">Segundo Apellido</label>
+                        <input type="text" class="form-control" id="segundoApellido" placeholder="Segundo apellido">
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="fechaNacimiento">Fecha de Nacimiento</label>
+                        <input type="date" class="form-control" id="fechaNacimiento" required>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="genero">Género</label>
+                        <select class="form-control" id="genero" required>
+                          <option value="">Seleccione...</option>
+                          <option value="Masculino">Masculino</option>
+                          <option value="Femenino">Femenino</option>
+                          <option value="Otro">Otro</option>
+                        </select>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="estadoCivil">Estado Civil</label>
+                        <select class="form-control" id="estadoCivil">
+                          <option value="">Seleccione...</option>
+                          <option value="Soltero/a">Soltero/a</option>
+                          <option value="Casado/a">Casado/a</option>
+                          <option value="Divorciado/a">Divorciado/a</option>
+                          <option value="Viudo/a">Viudo/a</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                      <h4>Información de Contacto</h4>
+                      
+                      <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" class="form-control" id="telefono" placeholder="Número de teléfono" required>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="departamento">Departamento</label>
+                        <select class="form-control" id="departamento" required>
+                          <option value="">Seleccione...</option>
+                          <!-- Opciones se cargarán dinámicamente -->
+                        </select>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="municipio">Municipio</label>
+                        <select class="form-control" id="municipio" required disabled>
+                          <option value="">Primero seleccione un departamento</option>
+                        </select>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="direccion">Dirección</label>
+                        <textarea class="form-control" id="direccion" rows="3" placeholder="Dirección completa" required></textarea>
+                      </div>
+                      
+                      <h4>Información Médica</h4>
+                      
+                      <div class="form-group">
+                        <label for="peso">Peso (kg)</label>
+                        <input type="number" step="0.01" class="form-control" id="peso" placeholder="Peso en kilogramos" required>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="religion">Religión</label>
+                        <input type="text" class="form-control" id="religion" placeholder="Religión">
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="escolaridad">Escolaridad</label>
+                        <input type="text" class="form-control" id="escolaridad" placeholder="Nivel de escolaridad">
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-md-12">
+                      <div class="form-group">
+                        <label for="motivoConsulta">Motivo de Consulta</label>
+                        <textarea class="form-control" id="motivoConsulta" rows="3" placeholder="Describa el motivo de la consulta" required></textarea>
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="medicoReferido">Médico que refiere</label>
+                        <input type="text" class="form-control" id="medicoReferido" placeholder="Nombre del médico que refiere">
+                      </div>
+                      
+                      <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="familiaDependiente">
+                        <label class="form-check-label" for="familiaDependiente">Tiene familiares dependientes</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- /.card-body -->
+
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary">Guardar Paciente</button>
+                  <button type="reset" class="btn btn-secondary">Limpiar</button>
+                </div>
+              </form>
+            </div>
+            <!-- /.card -->
+          </div>
+          <!--/.col (left) -->
+        </div>
+        
+        <!-- Citas del Paciente -->
+        <div class="row">
+          <div class="col-12">
+            <div class="card card-info">
+              <div class="card-header">
+                <h3 class="card-title">Control de Citas</h3>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <button class="btn btn-success" id="btnNuevaCita">
+                      <i class="fas fa-plus"></i> Nueva Cita
+                    </button>
+                  </div>
+                </div>
+                
+                <table id="tablaCitas" class="table table-bordered table-striped">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Fecha</th>
+                      <th>Especialista</th>
+                      <th>Área</th>
+                      <th>Estado</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Datos de citas se cargarán dinámicamente -->
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        <!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+
+  <!-- Modal para nueva cita -->
+  <div class="modal fade" id="modalCita" tabindex="-1" role="dialog" aria-labelledby="modalCitaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalCitaLabel">Nueva Cita</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form id="formCita">
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="citaFecha">Fecha y Hora</label>
+                  <input type="datetime-local" class="form-control" id="citaFecha" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="citaArea">Área</label>
+                  <select class="form-control" id="citaArea" required>
+                    <option value="">Seleccione un área</option>
+                    <!-- Opciones se cargarán dinámicamente -->
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="citaEspecialista">Especialista</label>
+                  <select class="form-control" id="citaEspecialista" required disabled>
+                    <option value="">Primero seleccione un área</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="citaDiaSemana">Día de la semana</label>
+                  <select class="form-control" id="citaDiaSemana" required>
+                    <option value="">Seleccione un día</option>
+                    <option value="1">Lunes</option>
+                    <option value="2">Martes</option>
+                    <option value="3">Miércoles</option>
+                    <option value="4">Jueves</option>
+                    <option value="5">Viernes</option>
+                    <option value="6">Sábado</option>
+                    <option value="7">Domingo</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="citaHorario">Horario</label>
+                  <select class="form-control" id="citaHorario" required>
+                    <option value="">Seleccione un horario</option>
+                    <!-- Opciones se cargarán dinámicamente -->
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="citaEstado">Estado</label>
+                  <select class="form-control" id="citaEstado" required>
+                    <option value="">Seleccione un estado</option>
+                    <!-- Opciones se cargarán dinámicamente -->
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="citaObjetivo">Objetivo de la cita</label>
+              <input type="text" class="form-control" id="citaObjetivo" placeholder="Objetivo de la consulta">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar Cita</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (mantener igual) -->
+  <!-- ... -->
+</div>
+<!-- ./wrapper -->
+
+<!-- jQuery -->
+<script src="../../plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="../../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- AdminLTE App -->
+<script src="../../dist/js/adminlte.min.js"></script>
+<!-- Page specific script -->
+<script>
+$(document).ready(function() {
+  // Simulación de carga de departamentos (en un sistema real sería una petición AJAX)
+  const departamentos = [
+    {id: 1, nombre: "Departamento 1"},
+    {id: 2, nombre: "Departamento 2"},
+    {id: 3, nombre: "Departamento 3"}
+  ];
+  
+  departamentos.forEach(depto => {
+    $('#departamento').append(`<option value="${depto.id}">${depto.nombre}</option>`);
+  });
+  
+  // Cuando se selecciona un departamento, cargar municipios
+  $('#departamento').change(function() {
+    const idDepto = $(this).val();
+    if(idDepto) {
+      // Simulación de municipios (en un sistema real sería una petición AJAX)
+      const municipios = [
+        {id: 1, nombre: "Municipio 1"},
+        {id: 2, nombre: "Municipio 2"},
+        {id: 3, nombre: "Municipio 3"}
+      ];
+      
+      $('#municipio').empty().append('<option value="">Seleccione...</option>');
+      municipios.forEach(muni => {
+        $('#municipio').append(`<option value="${muni.id}">${muni.nombre}</option>`);
+      });
+      $('#municipio').prop('disabled', false);
+    } else {
+      $('#municipio').empty().append('<option value="">Primero seleccione un departamento</option>');
+      $('#municipio').prop('disabled', true);
+    }
+  });
+  
+  // Simulación de carga de áreas (en un sistema real sería una petición AJAX)
+  const areas = [
+    {id: 1, nombre: "Medicina General"},
+    {id: 2, nombre: "Pediatría"},
+    {id: 3, nombre: "Ginecología"}
+  ];
+  
+  areas.forEach(area => {
+    $('#citaArea').append(`<option value="${area.id}">${area.nombre}</option>`);
+  });
+  
+  // Cuando se selecciona un área, cargar especialistas
+  $('#citaArea').change(function() {
+    const idArea = $(this).val();
+    if(idArea) {
+      // Simulación de especialistas (en un sistema real sería una petición AJAX)
+      const especialistas = [
+        {id: 1, nombre: "Dr. Juan Pérez"},
+        {id: 2, nombre: "Dra. María Gómez"},
+        {id: 3, nombre: "Dr. Carlos López"}
+      ];
+      
+      $('#citaEspecialista').empty().append('<option value="">Seleccione...</option>');
+      especialistas.forEach(esp => {
+        $('#citaEspecialista').append(`<option value="${esp.id}">${esp.nombre}</option>`);
+      });
+      $('#citaEspecialista').prop('disabled', false);
+    } else {
+      $('#citaEspecialista').empty().append('<option value="">Primero seleccione un área</option>');
+      $('#citaEspecialista').prop('disabled', true);
+    }
+  });
+  
+  // Simulación de horarios
+  const horarios = [
+    {id: 1, hora: "08:00 AM"},
+    {id: 2, hora: "09:00 AM"},
+    {id: 3, hora: "10:00 AM"},
+    {id: 4, hora: "11:00 AM"},
+    {id: 5, hora: "02:00 PM"},
+    {id: 6, hora: "03:00 PM"},
+    {id: 7, hora: "04:00 PM"}
+  ];
+  
+  horarios.forEach(horario => {
+    $('#citaHorario').append(`<option value="${horario.id}">${horario.hora}</option>`);
+  });
+  
+  // Simulación de estados
+  const estados = [
+    {id: 1, nombre: "Programada"},
+    {id: 2, nombre: "Confirmada"},
+    {id: 3, nombre: "Cancelada"},
+    {id: 4, nombre: "Completada"}
+  ];
+  
+  estados.forEach(estado => {
+    $('#citaEstado').append(`<option value="${estado.id}">${estado.nombre}</option>`);
+  });
+  
+  // Abrir modal para nueva cita
+  $('#btnNuevaCita').click(function() {
+    $('#modalCita').modal('show');
+  });
+  
+  // Guardar paciente
+  $('#formPaciente').submit(function(e) {
+    e.preventDefault();
+    // Aquí iría la lógica para guardar el paciente
+    alert('Paciente guardado correctamente');
+  });
+  
+  // Guardar cita
+  $('#formCita').submit(function(e) {
+    e.preventDefault();
+    // Aquí iría la lógica para guardar la cita
+    alert('Cita guardada correctamente');
+    $('#modalCita').modal('hide');
+  });
+  
+  // Simulación de datos de citas para la tabla
+  const citas = [
+    {id: 1, fecha: "2023-05-10 10:00", especialista: "Dr. Juan Pérez", area: "Medicina General", estado: "Programada"},
+    {id: 2, fecha: "2023-05-15 14:00", especialista: "Dra. María Gómez", area: "Pediatría", estado: "Confirmada"}
+  ];
+  
+  // Llenar tabla de citas
+  citas.forEach(cita => {
+    $('#tablaCitas tbody').append(`
+      <tr>
+        <td>${cita.id}</td>
+        <td>${cita.fecha}</td>
+        <td>${cita.especialista}</td>
+        <td>${cita.area}</td>
+        <td><span class="badge ${cita.estado === 'Programada' ? 'bg-warning' : cita.estado === 'Confirmada' ? 'bg-success' : 'bg-danger'}">${cita.estado}</span></td>
+        <td>
+          <button class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></button>
+          <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `);
+  });
+});
+</script>
+</body>
+</html>
